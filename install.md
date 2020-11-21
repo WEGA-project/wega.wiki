@@ -9,7 +9,6 @@
 
 Первое что делаем это обновляем систему до последнего состояния:
 
-`sudo su
-apt update
-apt dist-upgrade
-`
+ `sudo su`
+ `apt update`
+ `apt dist-upgrade`
