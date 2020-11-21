@@ -31,20 +31,20 @@
 
 В процессе установки будет задано вопрос о пароле на sql сервер. Он будет использоваться в дальнейшем в скриптах
 
-###Загружаем последнюю версию проекта WEGA
+### Загружаем последнюю версию проекта WEGA
 
 `cd /var`
 
 `git clone https://github.com/siv237/WEGA.git`
 
-###Настраиваем web сервер
+### Настраиваем web сервер
 `ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/`
 
 `ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/`
 
 `/etc/init.d/apache2 restart`
 
-###Настраиваем подключение к базе данных для wega-gui
+### Настраиваем подключение к базе данных для wega-gui
 wega-gui - отвечает за получение данных от контроллеров сбора показаний сенсоров
 
 `nano /var/WEGA/wega-api/esp32wega.php` указываем параметры подключения к базе для записи данных.
