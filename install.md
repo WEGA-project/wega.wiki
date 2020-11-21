@@ -40,7 +40,15 @@
 ###Настраиваем web сервер
 `ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/`
 
+`ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/`
+
 `/etc/init.d/apache2 restart`
 
-###Настраиваем подключение к базе данных
-`nano /var/WEGA/db.php` указываем пароль доступа к базе
+###Настраиваем подключение к базе данных для wega-gui
+wega-gui - отвечает за получение данных от контроллеров сбора показаний сенсоров
+
+`nano /var/WEGA/wega-api/esp32wega.php` указываем параметры подключения к базе для записи данных.
+
+Сделаем тестовую запись в базу:
+
+http://ip-address-server/wega-api/esp32wega.php?am2320temp=25&am2320hum=50
