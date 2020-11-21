@@ -56,4 +56,5 @@ wega-api - отвечает за получение данных от контр
 http://ip-address-server/wega-api/esp32wega.php?am2320temp=25&am2320hum=50
 
 где ip-address-server это адрес сервера
-    тут am2320temp=25 am2320temp - имя поля, 25 - показания 25 градусов
+
+am2320temp=25 am2320temp - имя поля, 25 - показания 25 градусов
