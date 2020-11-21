@@ -37,7 +37,10 @@
 
 `git clone https://github.com/siv237/WEGA.git`
 
+`chown www-data:www-data -R /var/WEGA`
+
 ### Настраиваем web сервер
+
 `ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/`
 
 `ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/`
