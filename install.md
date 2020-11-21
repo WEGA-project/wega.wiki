@@ -61,3 +61,16 @@ http://ip-address-server/wega-api/esp32wega.php?am2320temp=25&am2320hum=50
 где ip-address-server это адрес сервера
 
 am2320temp=25 am2320temp - имя поля, 25 - показания 25 градусов
+
+## Настройка WEGA-GUI
+wega-gui - это непосредственно графическая среда с отображением параметров и графиков устройств. По умолчанию она доступна по адресу:
+
+http://ip-address-server/wega
+
+Для доступа к базе настраиваем файл:
+
+`nano /var/WEGA/db.php`
+
+Параметры обработки сенсоров расположены в каталоге:
+`/var/WEGA/wegagui/config/` 
+
