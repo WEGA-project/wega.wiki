@@ -1,5 +1,5 @@
-# Установка
-## Установка операционной системы
+=Установка=
+==Установка операционной системы==
 Пример развертываниея сервервара на базе ubuntu-server
 * Загрузить установочный образ: https://releases.ubuntu.com/16.04/ubuntu-16.04.7-server-amd64.iso
 * Нарезаем на флешку или cd диск
@@ -9,16 +9,14 @@
 По завершению установки подключаемся к серверу по ssh, (например с помощью программы putty, если вы сидите в windows) и дальнейшую настроку делаем через нее. На самом сервере ничего больше ручками не делаем, экран и клавиатура не нужны. Все команды будем просто вставлять путем копирования из этой инструкции в консоль ssh.
 
 Узнать ip адрес можно командой
-
-`ip a`
+ ip a
 
 Первое что делаем это обновляем систему до последнего состояния:
 
-`sudo su` эту команда повышает права в консоли для выполнения всех остальных дейтсвий
+ sudo su эту команда повышает права в консоли для выполнения всех остальных дейтсвий
 
-`apt update`
-
-`apt dist-upgrade`
+ apt update
+ apt dist-upgrade
 
 После обновления выполняем перезагруку командой 
 
@@ -83,20 +81,15 @@ http://ip-address-server/wega-api/esp32wega.php?pHraw=1&pH=1&tempRAW=1&dtem1=1&a
 `nano /usr/bin/owm-log`
 
 
-`#!/bin/bash
-`sdate=`date '+%Y-%m-%d %H:%M:%S'`
-`sity="Khabarovsk,ru"
-`apikey="XXXXXXXXXXXXX"
-`
-`curl "http://api.openweathermap.org/data/2.5/weather?q=$sity&appid=$apikey" > /run/shm/owm``
-
-`hum=`jq -r ".main.humidity" /run/shm/owm``
-
-`pressure=`jq -r ".main.pressure" /run/shm/owm``
-
-`temp=`jq -r ".main.temp" /run/shm/owm|awk -F ":" '{print $1-273.15}'``
-`
-`clouds=`jq -r ".clouds.all" /run/shm/owm``
-`
-`echo "$sdate;$temp;$hum;$pressure;$clouds" >> /var/log/sensors/owm.log`
+ #!/bin/bash`
+ sdate=`date '+%Y-%m-%d %H:%M:%S'``
+ sity="Khabarovsk,ru"`
+  
+ apikey="XXXXXXXXXXXXX"`
+ curl "http://api.openweathermap.org/data/2.5/weather?q=$sity&appid=$apikey" > /run/shm/owm``
+ hum=`jq -r ".main.humidity" /run/shm/owm``
+ pressure=`jq -r ".main.pressure" /run/shm/owm``
+ temp=`jq -r ".main.temp" /run/shm/owm|awk -F ":" '{print $1-273.15}'``
+ clouds=`jq -r ".clouds.all" /run/shm/owm``
+ echo "$sdate;$temp;$hum;$pressure;$clouds" >> /var/log/sensors/owm.log`
 
