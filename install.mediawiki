@@ -13,41 +13,33 @@
 
 Первое что делаем это обновляем систему до последнего состояния:
 
- sudo su эту команда повышает права в консоли для выполнения всех остальных дейтсвий
+ sudo su  #эта команда повышает права в консоли для выполнения всех остальных дейтсвий
 
  apt update
  apt dist-upgrade
 
 После обновления выполняем перезагруку командой 
+ reboot
 
-`reboot`
-
-## Подготовка компонентов
-### Выполним установку нужных для работы wega пакетов.
-
-`apt install lamp-server^ gnuplot`
-
+=Подготовка компонентов=
+==Выполним установку нужных для работы wega пакетов==
+ apt install lamp-server^ gnuplot
 В процессе установки будет задано вопрос о пароле на sql сервер. Он будет использоваться в дальнейшем в скриптах
+===Загружаем последнюю версию проекта WEGA==
 
-### Загружаем последнюю версию проекта WEGA
+ cd /var
+ git clone https://github.com/siv237/WEGA.git
+ chown www-data:www-data -R /var/WEGA
 
-`cd /var`
+===Настраиваем web сервер===
+ ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/
+ ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/
 
-`git clone https://github.com/siv237/WEGA.git`
+ /etc/init.d/apache2 restart
 
-`chown www-data:www-data -R /var/WEGA`
-
-### Настраиваем web сервер
-
-`ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/`
-
-`ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/`
-
-`/etc/init.d/apache2 restart`
-
-## Настройка WEGA-API
+=Настройка WEGA-API=
 wega-api - отвечает за получение данных от контроллеров сбора показаний сенсоров. Контроллеры подключаются к ней и передают измеренные значения. Каждому контроллеру соответсвует свой файл api в котором указана база для записи данных и параметры подключения к ней.
-### Настраиваем подключение к базе данных для wega-api
+==Настраиваем подключение к базе данных для wega-api==
 Отредактируем файл примера:
 
 `nano /var/WEGA/wega-api/esp32wega.php` указываем параметры подключения к базе для записи данных.
