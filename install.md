@@ -76,4 +76,27 @@ http://ip-address-server/wega-api/esp32wega.php?pHraw=1&pH=1&tempRAW=1&dtem1=1&a
 Параметры обработки сенсоров расположены в каталоге: `/var/WEGA/wegagui/config/` 
 
 # Подключение погодного модуля OWM-LOG
-Для получения данных о текущей погоде и ее логирования с последующим включением в состав графиков wega
+Он нужен для получения данных о текущей погоде и ее логирования с последующим включением в состав графиков wega.
+* Регистрируемся на сервисе и создаем api ключ на этой странице: https://home.openweathermap.org/api_keys
+## Установка 
+`apt install curl jq`
+`nano /usr/bin/owm-log`
+
+
+`#!/bin/bash
+`sdate=`date '+%Y-%m-%d %H:%M:%S'`
+`sity="Khabarovsk,ru"
+`apikey="XXXXXXXXXXXXX"
+`
+`curl "http://api.openweathermap.org/data/2.5/weather?q=$sity&appid=$apikey" > /run/shm/owm``
+
+`hum=`jq -r ".main.humidity" /run/shm/owm``
+
+`pressure=`jq -r ".main.pressure" /run/shm/owm``
+
+`temp=`jq -r ".main.temp" /run/shm/owm|awk -F ":" '{print $1-273.15}'``
+`
+`clouds=`jq -r ".clouds.all" /run/shm/owm``
+`
+`echo "$sdate;$temp;$hum;$pressure;$clouds" >> /var/log/sensors/owm.log`
+
