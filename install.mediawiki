@@ -89,9 +89,6 @@ wega-gui - это непосредственно графическая сред
 И добавим туда в конец строку
  */15 * * * * root owm-log
 Раз в 15 минут файл с погодой будет пополняться.
-# Style for bash scripts: pre tags with class "bash"
-pre.bash {
- background-color: black;
- color: grey;
- font-family: Consolas,Monaco,Lucida Console,Liberation Mono,DejaVu Sans Mono,Bitstream Vera Sans Mono,Courier New, monospace;
-}
+<syntaxhighlight lang="python">
+..
+</syntaxhighlight>
