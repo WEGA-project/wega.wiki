@@ -22,14 +22,14 @@
  reboot
 
 ==Подготовка компонентов==
-===Выполним установку нужных для работы wega пакетов===
+===Установка нужных для работы wega пакетов===
  apt install lamp-server^ gnuplot
 В процессе установки будет задано вопрос о пароле на sql сервер. Он будет использоваться в дальнейшем в скриптах
-===Загружаем последнюю версию проекта WEGA==
+===Загрузка последней версии проекта WEGA===
  cd /var
  git clone https://github.com/siv237/WEGA.git
  chown www-data:www-data -R /var/WEGA
-===Настраиваем web сервер===
+===Настройка web сервера===
  ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/
  ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/
 
@@ -40,18 +40,16 @@ wega-api - отвечает за получение данных от контр
 Отредактируем файл примера:
  nano /var/WEGA/wega-api/esp32wega.php  #указываем параметры подключения к базе для записи данных.
 =Настройка WEGA-GUI=
- wega-gui - это непосредственно графическая среда с отображением параметров и графиков устройств. По умолчанию она доступна по адресу:
-
- http://ip-address-server/wega
+wega-gui - это непосредственно графическая среда с отображением параметров и графиков устройств. 
+* По умолчанию она доступна по адресу: http://ip-address-server/wega
 
 Для доступа к базе настраиваем файл:
  /var/WEGA/db.php
 
-==Проверка==
+=Проверка=
 Выполним в браузере:
  http://ip-address-server/wega-api/esp32wega.php?pHraw=1&pH=1&tempRAW=1&dtem1=1&am2320temp=1&am2320hum=1&Ap=1&An=1&Dst=1
 где ip-address-server это адрес сервера
-
 Это действие создаст базу даных с таблицей sens и внесет тестовый набор сеносоров как будто все они показывают значение единица.
 
 Войдем в интерфейс WEGA http://ip-address-server/wega выбираем анализ -> таблица значений. Мы должны увидить запись с меткой времени и единицами в полях значений.
@@ -59,23 +57,35 @@ wega-api - отвечает за получение данных от контр
 Параметры обработки сенсоров расположены в каталоге: 
  /var/WEGA/wegagui/config/
 
-# Подключение погодного модуля OWM-LOG
+=Подключение погодного модуля OWM-LOG=
 Он нужен для получения данных о текущей погоде и ее логирования с последующим включением в состав графиков wega.
 * Регистрируемся на сервисе и создаем api ключ на этой странице: https://home.openweathermap.org/api_keys
-## Установка 
-`apt install curl jq`
-`nano /usr/bin/owm-log`
+==Установка== 
+ apt install curl jq
+*Создадим скрипт загрузки погоды, незабыв указать свой город и ключ в поля sity, apikey
+ nano /usr/bin/owm-log
 
+ #!/bin/bash
+ sity="Khabarovsk,ru"
+ apikey="XXXXXXXXXXXXX"
 
- #!/bin/bash`
- sdate=`date '+%Y-%m-%d %H:%M:%S'``
- sity="Khabarovsk,ru"`
-  
- apikey="XXXXXXXXXXXXX"`
- curl "http://api.openweathermap.org/data/2.5/weather?q=$sity&appid=$apikey" > /run/shm/owm``
- hum=`jq -r ".main.humidity" /run/shm/owm``
- pressure=`jq -r ".main.pressure" /run/shm/owm``
- temp=`jq -r ".main.temp" /run/shm/owm|awk -F ":" '{print $1-273.15}'``
- clouds=`jq -r ".clouds.all" /run/shm/owm``
- echo "$sdate;$temp;$hum;$pressure;$clouds" >> /var/log/sensors/owm.log`
-
+ sdate=`date '+%Y-%m-%d %H:%M:%S'`
+ curl "http://api.openweathermap.org/data/2.5/weather?q=$sity&appid=$apikey" > /run/shm/owm`
+ hum=`jq -r ".main.humidity" /run/shm/owm`
+ pressure=`jq -r ".main.pressure" /run/shm/owm`
+ temp=`jq -r ".main.temp" /run/shm/owm|awk -F ":" '{print $1-273.15}'`
+ clouds=`jq -r ".clouds.all" /run/shm/owm`
+ echo "$sdate;$temp;$hum;$pressure;$clouds" >> /var/log/sensors/owm.log
+* Делаем скрипт исполняемым и добавляем папку для логов
+ chmod +x /usr/bin/owm-log
+ mkdir /var/log/sensors
+* Проверяем
+ owm-log
+ cat /var/log/sensors/owm.log
+Если все прошло успешно в файл запишется текущее состояние погоды
+* Назначим выполнение загрузки погоды по расписанию
+Откроем файл 
+ nano /etc/crontab
+И добавим туда в конец строку
+ */15 * * * * root owm-log
+Раз в 15 минут файл с погодой будет пополняться.
