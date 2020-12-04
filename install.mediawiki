@@ -65,19 +65,19 @@ wega-gui - это непосредственно графическая сред
 *Создадим скрипт загрузки погоды, незабыв указать свой город и ключ в поля sity, apikey
  nano /usr/bin/owm-log
 Добавим:
-<code>
- #!/bin/bash
- sity="Khabarovsk,ru"
- apikey="XXXXXXXXXXXXX"
- 
- sdate=`date '+%Y-%m-%d %H:%M:%S'`
- curl "http://api.openweathermap.org/data/2.5/weather?q=$sity&appid=$apikey" > /run/shm/owm`
- hum=`jq -r ".main.humidity" /run/shm/owm`
- pressure=`jq -r ".main.pressure" /run/shm/owm`
- temp=`jq -r ".main.temp" /run/shm/owm|awk -F ":" '{print $1-273.15}'`
- clouds=`jq -r ".clouds.all" /run/shm/owm`
- echo "$sdate;$temp;$hum;$pressure;$clouds" >> /var/log/sensors/owm.log
-</code>
+```bash
+#!/bin/bash</code>
+sity="Khabarovsk,ru"
+apikey="XXXXXXXXXXXXX"
+
+sdate=`date '+%Y-%m-%d %H:%M:%S'`
+curl "http://api.openweathermap.org/data/2.5/weather?q=$sity&appid=$apikey" > /run/shm/owm`
+hum=`jq -r ".main.humidity" /run/shm/owm`
+pressure=`jq -r ".main.pressure" /run/shm/owm`
+temp=`jq -r ".main.temp" /run/shm/owm|awk -F ":" '{print $1-273.15}'`
+clouds=`jq -r ".clouds.all" /run/shm/owm`
+echo "$sdate;$temp;$hum;$pressure;$clouds" >> /var/log/sensors/owm.log
+```
 
 * Делаем скрипт исполняемым и добавляем папку для логов
  chmod +x /usr/bin/owm-log
@@ -92,4 +92,3 @@ wega-gui - это непосредственно графическая сред
 И добавим туда в конец строку
  */15 * * * * root owm-log
 Раз в 15 минут файл с погодой будет пополняться.
-
