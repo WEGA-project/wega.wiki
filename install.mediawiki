@@ -65,6 +65,7 @@ wega-gui - это непосредственно графическая сред
 *Создадим скрипт загрузки погоды, незабыв указать свой город и ключ в поля sity, apikey
  nano /usr/bin/owm-log
 Добавим:
+<code>
  #!/bin/bash
  sity="Khabarovsk,ru"
  apikey="XXXXXXXXXXXXX"
@@ -76,6 +77,8 @@ wega-gui - это непосредственно графическая сред
  temp=`jq -r ".main.temp" /run/shm/owm|awk -F ":" '{print $1-273.15}'`
  clouds=`jq -r ".clouds.all" /run/shm/owm`
  echo "$sdate;$temp;$hum;$pressure;$clouds" >> /var/log/sensors/owm.log
+</code>
+
 * Делаем скрипт исполняемым и добавляем папку для логов
  chmod +x /usr/bin/owm-log
  mkdir /var/log/sensors
@@ -89,6 +92,4 @@ wega-gui - это непосредственно графическая сред
 И добавим туда в конец строку
  */15 * * * * root owm-log
 Раз в 15 минут файл с погодой будет пополняться.
-<syntaxhighlight lang="python">
-..
-</syntaxhighlight>
+
