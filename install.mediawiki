@@ -71,6 +71,7 @@ wega-gui - это непосредственно графическая сред
 sity="Khabarovsk,ru"
 apikey="XXXXXXXXXXXXX"
 
+curl "http://api.openweathermap.org/data/2.5/weather?q=$sity&appid=$apikey" > /run/shm/owm
 sdate=`date '+%Y-%m-%d %H:%M:%S'`
 hum=`jq -r ".main.humidity" /run/shm/owm`
 pressure=`jq -r ".main.pressure" /run/shm/owm`
