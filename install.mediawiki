@@ -68,7 +68,7 @@ wega-gui - это непосредственно графическая сред
  #!/bin/bash
  sity="Khabarovsk,ru"
  apikey="XXXXXXXXXXXXX"
-
+ 
  sdate=`date '+%Y-%m-%d %H:%M:%S'`
  curl "http://api.openweathermap.org/data/2.5/weather?q=$sity&appid=$apikey" > /run/shm/owm`
  hum=`jq -r ".main.humidity" /run/shm/owm`
