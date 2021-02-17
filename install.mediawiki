@@ -36,7 +36,8 @@
  nano /etc/mysql/debian.cnf
 добавляем в конец секции [client]
  default-character-set = utf8
-
+Перезапустим сервер базы данных
+ /etc/init.d/mysql restart
 ===Загрузка последней версии проекта WEGA===
  cd /var
  git clone https://github.com/siv237/WEGA.git
