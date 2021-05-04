@@ -40,7 +40,7 @@
  /etc/init.d/mysql restart
 ===Загрузка последней версии проекта WEGA===
  cd /var
- git clone https://github.com/siv237/WEGA.git
+ git clone https://github.com/WEGA-project/WEGA.git
  chown www-data:www-data -R /var/WEGA
 ===Настройка web сервера===
  ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/
