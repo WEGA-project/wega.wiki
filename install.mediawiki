@@ -61,7 +61,7 @@ wega-gui - это непосредственно графическая сред
 
 =Проверка=
 Выполним в браузере:
- http://ip-address-server/wega-api/esp32wega.php?auth=adab637320e5c47624cdd15169276981&db=esp32wega&pHraw=1&tempRAW=1&dtem1=1&am2320temp=1&am2320hum=1&Ap=1&An=1&Dst=1
+ http://ip-address-server/wega-api/esp32wega.php?auth=adab637320e5c47624cdd15169276981&db=esp32wega&RootTemp=25&AirTemp=25&AirHum=50
 где 
 * ip-address-server это адрес сервера
 *auth=adab637320e5c47624cdd15169276981 код доступа к api (должен быть задан в файле /var/WEGA/wega-api/esp32wega.php )
