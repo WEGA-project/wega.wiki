@@ -12,79 +12,109 @@
  ip a
 
 Первое что делаем это обновляем систему до последнего состояния:
-
- sudo su  #эта команда повышает права в консоли для выполнения всех остальных дейтсвий
+```
+ #эта команда повышает права в консоли для выполнения всех остальных дейтсвий
+ sudo su  
 
  apt update
  apt dist-upgrade
+```
 
-После обновления выполняем перезагруку командой 
- reboot
+После обновления выполняем перезагруку командой `reboot`
 
 ==Подготовка компонентов==
 ===Установка нужных для работы wega пакетов===
+```
  apt install lamp-server^ php-curl gnuplot
+```
+
 В процессе установки будет задано вопрос о пароле на sql сервер. Он будет использоваться в дальнейшем в скриптах
 ==Донастройка MySQL для корректной работы с русским языком==
-Внесем параметры в файл парметров сервера:
+Внесем параметры в файл парметров сервера
+```
  nano /etc/mysql/mysql.conf.d/mysqld.cnf
+```
+
 добавляем в конец секции [mysqld]
+```
  init_connect=‘SET collation_connection = utf8_unicode_ci’
  character-set-server = utf8
  collation-server = utf8_unicode_ci
+```
+
 Внесем параметры в файл параметров клиента
  nano /etc/mysql/debian.cnf
 добавляем в конец секции [client]
  default-character-set = utf8
 Перезапустим сервер базы данных
+```
  /etc/init.d/mysql restart
+```
 ===Загрузка последней версии проекта WEGA===
+```
  cd /var
  git clone https://github.com/WEGA-project/WEGA.git
  chown www-data:www-data -R /var/WEGA
+```
 ===Настройка web сервера===
+```
  ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/
  ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/
 
  /etc/init.d/apache2 restart
+```
+
 =Настройка WEGA-API=
 wega-api - отвечает за получение данных от контроллеров сбора показаний сенсоров. Контроллеры подключаются к ней и передают измеренные значения. Каждому контроллеру соответсвует свой файл api в котором указана база для записи данных и параметры подключения к ней.
 ==Настраиваем подключение к базе данных для wega-api==
 Отредактируем файл примера:
- 
- nano /var/WEGA/wega-api/esp32wega.php  #указываем параметры подключения к базе для записи данных.
+```
+ #указываем параметры подключения к базе для записи данных.
+ nano /var/WEGA/wega-api/esp32wega.php
+```
+
 =Настройка WEGA-GUI=
 wega-gui - это непосредственно графическая среда с отображением параметров и графиков устройств. 
-* По умолчанию она доступна по адресу: http://ip-address-server/wega
+* По умолчанию она доступна по адресу: http://WEGA_SERVER_IP/wega
 
-Для доступа к базе настраиваем файл:
+Для доступа к базе настраиваем файл
+```bash
  cp /var/WEGA/example.db.php /var/WEGA/db.php
  nano /var/WEGA/db.php
-
+```
 =Проверка=
 Выполним в браузере:
- http://ip-address-server/wega-api/esp32wega.php?auth=adab637320e5c47624cdd15169276981&db=esp32wega&RootTemp=25&AirTemp=25&AirHum=50
+ http://WEGA_SERVER_IP/wega-api/esp32wega.php?auth=adab637320e5c47624cdd15169276981&db=esp32wega&RootTemp=25&AirTemp=25&AirHum=50
 где 
 * ip-address-server это адрес сервера
-*auth=adab637320e5c47624cdd15169276981 код доступа к api (должен быть задан в файле /var/WEGA/wega-api/esp32wega.php )
-*db=esp32wega имя в базы данных для записи
+* auth=adab637320e5c47624cdd15169276981 код доступа к api (должен быть задан в файле /var/WEGA/wega-api/esp32wega.php )
+* db=esp32wega имя в базы данных для записи
 Это действие создаст базу даных с таблицей sens и внесет тестовый набор сеносоров как будто все они показывают значение единица.
 
 Войдем в интерфейс WEGA http://ip-address-server/wega выбираем анализ -> таблица значений. Мы должны увидить запись с меткой времени и единицами в полях значений.
 
 Параметры обработки сенсоров расположены в каталоге:
- cp /var/WEGA/wegagui/config/example.conf.php /var/WEGA/wegagui/config/esp32wega.conf.php #имя вашего конфиг файла
+```bash
+ #имя вашего конфиг файла и именем базы данных для вашей гидропонной системы
+ cp /var/WEGA/wegagui/config/example.conf.php /var/WEGA/wegagui/config/esp32wega.conf.php 
  /var/WEGA/wegagui/config/
+```
 
 =Подключение погодного модуля OWM-LOG=
 Он нужен для получения данных о текущей погоде и ее логирования с последующим включением в состав графиков wega.
 * Регистрируемся на сервисе и создаем api ключ на этой странице: https://home.openweathermap.org/api_keys
 * Найти ближайшую точку можно на карте: https://openweathermap.org/weathermap
+
 ==Установка== 
  apt install curl jq
-*Создадим скрипт загрузки погоды, незабыв указать свой город и ключ в поля sity, apikey
- nano /usr/bin/owm-log
-Добавим:
+
+* Создадим скрипт загрузки погоды, незабыв указать свой город и ключ в поля sity, apikey
+```bash
+nano /usr/bin/owm-log
+```
+
+* Добавим
+
 ```bash
 #!/bin/bash
 sity="Khabarovsk,ru"
@@ -98,19 +128,23 @@ temp=`jq -r ".main.temp" /run/shm/owm|awk -F ":" '{print $1-273.15}'`
 clouds=`jq -r ".clouds.all" /run/shm/owm`
 
 echo "$sdate;$temp;$hum;$pressure;$clouds" >> /var/log/sensors/owm.log
-
 ```
 
 * Делаем скрипт исполняемым и добавляем папку для логов
  chmod +x /usr/bin/owm-log
  mkdir /var/log/sensors
+
 * Проверяем
  owm-log
  cat /var/log/sensors/owm.log
+
 Если все прошло успешно в файл запишется текущее состояние погоды
 * Назначим выполнение загрузки погоды по расписанию
-Откроем файл 
+
+* Откроем файл 
  nano /etc/crontab
-И добавим туда в конец строку
+
+* И добавим туда в конец строку
  */15 * * * * root owm-log
+
 Раз в 15 минут файл с погодой будет пополняться.
