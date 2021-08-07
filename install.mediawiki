@@ -97,7 +97,7 @@ wega-gui - это непосредственно графическая сред
 ```bash
  #имя вашего конфиг файла и именем базы данных для вашей гидропонной системы
  cp /var/WEGA/wegagui/config/example.conf.php /var/WEGA/wegagui/config/esp32wega.conf.php 
- /var/WEGA/wegagui/config/
+ nano /var/WEGA/wegagui/config/esp32wega.conf.php 
 ```
 
 =Подключение погодного модуля OWM-LOG=
