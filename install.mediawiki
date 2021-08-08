@@ -96,8 +96,9 @@ wega-gui - это непосредственно графическая сред
 Параметры обработки сенсоров расположены в каталоге:
 ```bash
  #имя вашего конфиг файла и именем базы данных для вашей гидропонной системы
- cp /var/WEGA/wegagui/config/example.conf.php /var/WEGA/wegagui/config/esp32wega.conf.php 
- nano /var/WEGA/wegagui/config/esp32wega.conf.php 
+ cd /var/WEGA/wegagui/config
+ cp example/example.conf.php esp32wega.conf.php 
+ nano esp32wega.conf.php 
 ```
 
 =Подключение погодного модуля OWM-LOG=
