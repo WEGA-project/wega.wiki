@@ -52,6 +52,17 @@
 ```
  /etc/init.d/mysql restart
 ```
+
+Задаем мастер пароль для MYSQL, который позволит создавать новые базы
+```bash
+mysql
+```
+```mysql
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'ПАРОЛЬ';
+FLUSH PRIVILEGES;
+```
+* Пароль должен быть сложным (содержать буквы в разном регистре, цифры и знаки)
+
 ===Загрузка последней версии проекта WEGA===
 ```
  cd /var
@@ -79,10 +90,10 @@ wega-api - отвечает за получение данных от контр
 wega-gui - это непосредственно графическая среда с отображением параметров и графиков устройств. 
 * По умолчанию она доступна по адресу: http://WEGA_SERVER_IP/wega
 
-Для доступа к базе настраиваем файл
+Для доступа серверу базы данны
 ```bash
- cp /var/WEGA/example.db.php /var/WEGA/db.php
- nano /var/WEGA/db.php
+cp /var/WEGA/example.db.php /var/WEGA/db.php
+nano /var/WEGA/db.php
 ```
 =Проверка=
 Выполним в браузере:
