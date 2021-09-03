@@ -60,6 +60,7 @@ mysql
 ```mysql
 ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'ПАРОЛЬ';
 FLUSH PRIVILEGES;
+quit;
 ```
 * Пароль должен быть сложным (содержать буквы в разном регистре, цифры и знаки)
 
