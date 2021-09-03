@@ -11,15 +11,15 @@
 По завершению установки подключаемся к серверу по ssh, (например с помощью программы putty, если вы сидите в windows) и дальнейшую настроку делаем через нее. На самом сервере ничего больше ручками не делаем, экран и клавиатура не нужны. Все команды будем просто вставлять путем копирования из этой инструкции в консоль ssh.
 
 Узнать ip адрес можно командой
- ip a
+ip a
 
 Первое что делаем это обновляем систему до последнего состояния:
 ```
  #эта команда повышает права в консоли для выполнения всех остальных дейтсвий
- sudo su  
+sudo su  
 
- apt update
- apt dist-upgrade
+apt update
+apt dist-upgrade
 ```
 
 После обновления выполняем перезагруку командой `reboot`
@@ -27,28 +27,32 @@
 ==Подготовка компонентов==
 ===Установка нужных для работы wega пакетов===
 ```
- apt install lamp-server^ php-curl gnuplot
+apt install lamp-server^ php-curl gnuplot
 ```
 =Настройка базы данных=
 ==Донастройка MySQL для корректной работы с русским языком==
 Внесем параметры в файл парметров сервера
 ```
- nano /etc/mysql/mysql.conf.d/mysqld.cnf
+nano /etc/mysql/mysql.conf.d/mysqld.cnf
 ```
 
 добавляем в конец секции [mysqld]
-```
- init_connect=‘SET collation_connection = utf8_unicode_ci’
- character-set-server = utf8
- collation-server = utf8_unicode_ci
+```bash
+init_connect=‘SET collation_connection = utf8_unicode_ci’
+character-set-server = utf8
+collation-server = utf8_unicode_ci
 ```
 
 Внесем параметры в файл параметров клиента
- nano /etc/mysql/debian.cnf
-добавляем в конец секции [client]
- default-character-set = utf8
-Перезапустим сервер базы данных
+```bash
+nano /etc/mysql/debian.cnf
 ```
+добавляем в конец секции [client]
+```bash
+default-character-set = utf8
+```
+Перезапустим сервер базы данных
+```bash
  /etc/init.d/mysql restart
 ```
 ==Настройка безопасности==
@@ -64,38 +68,38 @@ quit;
 * Пароль должен быть сложным (содержать буквы в разном регистре, цифры и знаки)
 =Установка WEGA=
 ===Загрузка последней версии проекта WEGA===
-```
- cd /var
- git clone https://github.com/WEGA-project/WEGA.git
- chown www-data:www-data -R /var/WEGA
+```bash
+cd /var
+git clone https://github.com/WEGA-project/WEGA.git
+chown www-data:www-data -R /var/WEGA
 ```
 ===Настройка web сервера===
-```
- ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/
- ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/
+```bash
+ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/
+ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/
 
- /etc/init.d/apache2 restart
+/etc/init.d/apache2 restart
 ```
-
-=Настройка WEGA-API=
-wega-api - отвечает за получение данных от контроллеров сбора показаний сенсоров. Контроллеры подключаются к ней и передают измеренные значения. Каждому контроллеру соответсвует свой файл api в котором указана база для записи данных и параметры подключения к ней.
-==Настраиваем подключение к базе данных для wega-api==
-Отредактируем файл примера:
-```
- #указываем параметры подключения к базе для записи данных.
- nano /var/WEGA/wega-api/esp32wega.php
-```
-
-=Настройка WEGA-GUI=
-wega-gui - это непосредственно графическая среда с отображением параметров и графиков устройств. 
-* По умолчанию она доступна по адресу: http://WEGA_SERVER_IP/wega
-
-Для доступа серверу базы данны
+Для доступа серверу базы данных
 ```bash
 cp /var/WEGA/example.db.php /var/WEGA/db.php
 nano /var/WEGA/db.php
 ```
+* Вносим пароль заданный на этапе настройки базы данных
+=Настройка WEGA-API=
+wega-api - отвечает за получение данных от контроллеров сбора показаний сенсоров. Контроллеры подключаются к ней и передают измеренные значения. Каждому контроллеру соответствует свой файл api в котором указана база для записи данных и параметры подключения к ней.
+==Настраиваем подключение к базе данных для wega-api==
+Отредактируем файл примера:
+* указываем параметры подключения к базе для записи данных.
+```bash
+ nano /var/WEGA/wega-api/esp32wega.php
+```
+=Настройка WEGA-GUI=
+wega-gui - это непосредственно графическая среда с отображением параметров и графиков устройств. 
+* По умолчанию она доступна по адресу: http://WEGA_SERVER_IP/wega
+
 =Проверка=
+
 Выполним в браузере:
  http://WEGA_SERVER_IP/wega-api/esp32wega.php?auth=adab637320e5c47624cdd15169276981&db=esp32wega&RootTemp=25&AirTemp=25&AirHum=50
 где 
