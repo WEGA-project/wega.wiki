@@ -41,6 +41,11 @@ SET GLOBAL log_bin_trust_function_creators = 1;
 quit;
 ```
 * Пароль должен быть сложным (содержать буквы в разном регистре, цифры и знаки)
+Для корректной работы необходимо добавить в файл
+ nano /etc/mysql/mysql.conf.d/mysqld.cnf
+в конец, такую строчку:
+ log-bin-trust-function-creators = 1
+
 =Установка WEGA=
 ===Загрузка последней версии проекта WEGA===
 ```bash
