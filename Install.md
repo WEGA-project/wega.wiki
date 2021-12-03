@@ -62,6 +62,16 @@ ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/
 
 /etc/init.d/apache2 restart
 ```
+#### Настройка авторизации для доступа к WEB консоли
+*  Удаляем доступ без авторизации (если был настроен):
+```rm /etc/apache2/conf-enabled/WEGA.conf```
+* Создаем пользователя и пароль:
+```htpasswd -c /etc/apache2/.htpasswd username```
+ где username это логин
+* Подключаем конфигурацию требующую авторизацию для доступа к страничке
+```ln -s /var/WEGA/apache/WEGA-auth.conf /etc/apache2/conf-enabled/```
+* Перезапускаем web сервер
+```/etc/init.d/apache2 restart```
 
 Для доступа сервера к базе данных
 ```bash
