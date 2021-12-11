@@ -50,6 +50,7 @@ quit;
 ## Установка WEGA
 ### Загрузка последней версии проекта WEGA
 ```bash
+apt install git
 cd /var
 git clone https://github.com/WEGA-project/WEGA.git
 chown www-data:www-data -R /var/WEGA
