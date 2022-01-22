@@ -3,12 +3,13 @@
 <!--ts-->
 * [Установка Ubuntu сервера](#install_os)
 * [Как установить и настроить  WEGA Server](#install)
-  * [Установка через скрипт](#install_script)
+* [Установка через скрипт](#install_script)
   * [Видео, о том как установить WEGA Server](#install_video)
-  * [Ручная установка и конфигурирование WEGA Server](#install_manual)
+* [Ручная установка и конфигурирование WEGA Server](#install_manual)
   * [Подготовка компонентов](#prepare)
   * [Настройка базы данных](#mysql)
-  * [Установка web части WEGA](#web)
+* [Настройка WEGA](#wega)
+  * [Настройка WEGA GUI](#gui)
   * [Настройка WEGA-API](#api)
   * [Проверка API post](#api_check)
 * [Подключение погодного модуля OWM-LOG](#weather)
@@ -38,7 +39,7 @@
 * Установка через скрипт
 * Установка руками по шагам, которые описаны ниже
 
-### Установка через скрипт <a name="install_script"></a>
+## Установка через скрипт <a name="install_script"></a>
 Установка сервера и минимальное конфигурирование через скрипт
 
 Скрипт проверн на `ubuntu server 20.04` OS, которые были установлены на `VirtualBox` и `AWS`. 🥳
@@ -65,7 +66,7 @@ curl -s https://raw.githubusercontent.com/WEGA-project/wega/master/install.sh | 
 </div>
 
 
-### Ручная установка и конфигурирование WEGA Server <a name="install_manual"></a>
+## Ручная установка и конфигурирование WEGA Server <a name="install_manual"></a>
 
 Первое что делаем это обновляем систему до последнего состояния:
 ```
@@ -79,8 +80,8 @@ apt dist-upgrade
 После обновления выполняем перезагруку командой `reboot`
 
 ---
-### Подготовка компонентов <a name="prepare"></a>
-#### Установка необходимых пакетов для работы WEGA server
+## Подготовка компонентов <a name="prepare"></a>
+### Установка необходимых пакетов для работы WEGA server
 ```bash
 apt install lamp-server^ php-curl gnuplot
 ```
@@ -102,7 +103,12 @@ quit;
 `echo "log-bin-trust-function-creators = 1" >> /etc/mysql/mysql.conf.d/mysqld.cnf`
 
 ---
-### Установка web части WEGA <a name="web"></a>
+## Настройка WEGA <a name="wega"></a>
+`WEGA-GUI` - это непосредственно графическая среда с отображением параметров и графиков устройств.
+
+По умолчанию она доступна по адресу: `http://WEGA_SERVER_IP/wega`
+
+### Настройка WEGA GUI <a name="gui"></a>
 #### Загрузка последней версии проекта WEGA
 ```bash
 apt install git
@@ -187,11 +193,6 @@ cd /var/WEGA/wegagui/config
 cp example/example.conf.php mainNFT.conf.php 
 nano mainNFT.conf.php 
 ```
----
-### Настройка WEGA-GUI
-`WEGA-GUI` - это непосредственно графическая среда с отображением параметров и графиков устройств.
-
-По умолчанию она доступна по адресу: `http://WEGA_SERVER_IP/wega`
 
 ---
 ## Подключение погодного модуля OWM-LOG <a name="weather"></a>
