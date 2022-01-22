@@ -79,7 +79,7 @@ apt dist-upgrade
 После обновления выполняем перезагруку командой `reboot`
 
 ---
-### Подготовка компонентов <a name="install_prepare"></a>
+### Подготовка компонентов <a name="prepare"></a>
 #### Установка необходимых пакетов для работы WEGA server
 ```bash
 apt install lamp-server^ php-curl gnuplot
@@ -137,7 +137,7 @@ nano /var/WEGA/db.php
 Вносим пароль заданный на этапе настройки базы данных
 
 
-### Настройка WEGA-API <a name="api_check"></a>
+### Настройка WEGA-API <a name="api"></a>
 `WEGA-API` - отвечает за получение данных от контроллеров сбора показаний сенсоров. Контроллеры подключаются к ней и передают измеренные значения. 
 
 Каждому контроллеру соответствует свой файл api в котором указана база для записи данных и параметры подключения к ней.
@@ -149,12 +149,6 @@ nano /var/WEGA/db.php
 ```bash
 nano /var/WEGA/wega-api/esp32wega.php
 ```
-
-### Настройка WEGA-GUI
-`WEGA-GUI` - это непосредственно графическая среда с отображением параметров и графиков устройств.
-
-По умолчанию она доступна по адресу: `http://WEGA_SERVER_IP/wega`
-
 ---
 ### Проверка API post <a name="api_check"></a>
 
@@ -193,6 +187,11 @@ cd /var/WEGA/wegagui/config
 cp example/example.conf.php mainNFT.conf.php 
 nano mainNFT.conf.php 
 ```
+---
+### Настройка WEGA-GUI
+`WEGA-GUI` - это непосредственно графическая среда с отображением параметров и графиков устройств.
+
+По умолчанию она доступна по адресу: `http://WEGA_SERVER_IP/wega`
 
 ---
 ## Подключение погодного модуля OWM-LOG <a name="weather"></a>
