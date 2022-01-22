@@ -117,7 +117,7 @@ git clone https://github.com/WEGA-project/WEGA.git
 chown www-data:www-data -R /var/WEGA
 ```
 
-### Настройка web сервера
+#### Настройка web сервера
 ```bash
 ln -s /var/WEGA/apache/WEGA.conf /etc/apache2/conf-enabled/
 ln -s /var/WEGA/apache/wega-api.conf /etc/apache2/conf-enabled/
