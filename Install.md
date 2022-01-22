@@ -65,7 +65,7 @@ curl -s https://raw.githubusercontent.com/WEGA-project/wega/master/install.sh | 
   <a href="https://youtu.be/TOMY-anSX0E"><img src="https://raw.githubusercontent.com/WEGA-project/wega/9e59f3b40062ae4f80ee35a9b8e483b3e1736b90/images/title_out.jpg" width="350"></a>
 </div>
 
-
+---
 ## Ручная установка и конфигурирование WEGA Server <a name="install_manual"></a>
 
 Первое что делаем это обновляем систему до последнего состояния:
