@@ -83,7 +83,7 @@ apt dist-upgrade
 ## Подготовка компонентов <a name="prepare"></a>
 ### Установка необходимых пакетов для работы WEGA server
 ```bash
-apt install lamp-server^ php-curl gnuplot
+apt install lamp-server^ php-curl gnuplot-nox curl
 ```
 #### Настройка базы данных <a name="mysql"></a>
 Задаем мастер пароль для `MYSQL`, который позволит создавать новые базы
