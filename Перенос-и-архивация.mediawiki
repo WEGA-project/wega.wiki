@@ -41,4 +41,4 @@
  $tb="sens";
  ?>
 После заливки вероятно потребуется выполнить пересоздание функций из интерфейса WEGA-GUI:
-![изображение](https://user-images.githubusercontent.com/1972613/156293685-3493fe82-585a-4c4a-9332-57d97b4c0e7e.png)
+![https://user-images.githubusercontent.com/1972613/156293685-3493fe82-585a-4c4a-9332-57d97b4c0e7e.png]
