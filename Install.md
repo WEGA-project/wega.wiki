@@ -152,20 +152,26 @@ nano /var/WEGA/db.php
 Отредактируем файл примера:
 
 указываем параметры подключения к базе для записи данных.
+
+Создадим файл доступа к wega-api из файла примера:
 ```bash
-nano /var/WEGA/wega-api/esp32wega.php
+cp /var/WEGA/example/wega-api/wegabox.php.example /var/WEGA/wega-api/wegabox.php
+nano /var/WEGA/wega-api/wegabox.php
 ```
+Тут главная задача, отредактировать строку, поменяв ключ доступа на свой. Этот ключи будет использовать устройство при отправке данных на сервер. 
+### Один ключ = один api. Много устройств могут использовать один api, но можно создавать много api для разных устройств.
+$auth="73ad7a1144dfc58eb2585cde8a0f7a948338";
 ---
 ### Проверка API post <a name="api_check"></a>
 
 Выполним в браузере:
 
-`http://WEGA_SERVER_IP/wega-api/esp32wega.php?auth=adab637320e5c47624cdd15169276981&db=esp32wega&RootTemp=25&AirTemp=25&AirHum=50`
+`http://WEGA_SERVER_IP/wega-api//wegabox.php?auth=adab637320e5c47624cdd15169276981&db=esp32wega&RootTemp=25&AirTemp=25&AirHum=50`
 
 где 
 * `ip-address-server` это адрес сервера
 
-* `auth=adab637320e5c47624cdd15169276981` код доступа к `api` (должен быть задан в файле `/var/WEGA/wega-api/esp32wega.php`)
+* `auth=adab637320e5c47624cdd15169276981` код доступа к `api` (должен быть задан в файле `/var/WEGA/wega-api/wegabox.php`)
 
 * `db=esp32wega` имя в базы данных для записи(для каждого модуля `ESP` должна быть своя база данных)
 
