@@ -167,7 +167,7 @@ $auth="73ad7a1144dfc58eb2585cde8a0f7a948338";
 
 Выполним в браузере:
 
-`http://WEGA_SERVER_IP/wega-api//wegabox.php?auth=adab637320e5c47624cdd15169276981&db=esp32wega&RootTemp=25&AirTemp=25&AirHum=50`
+`http://WEGA_SERVER_IP/wega-api/wegabox.php?auth=adab637320e5c47624cdd15169276981&db=esp32wega&RootTemp=25&AirTemp=25&AirHum=50`
 
 где 
 * `ip-address-server` это адрес сервера
