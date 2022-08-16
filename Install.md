@@ -221,6 +221,7 @@ nano /usr/bin/owm-log
 #!/bin/bash
 sity="Khabarovsk,ru"
 apikey="XXXXXXXXXXXXX"
+wegaapikey="ХХХХХХХХХХХХ"
 
 curl "http://api.openweathermap.org/data/2.5/weather?q=$sity&appid=$apikey" > /run/shm/owm
 sdate=`date '+%Y-%m-%d %H:%M:%S'`
@@ -230,6 +231,8 @@ temp=`jq -r ".main.temp" /run/shm/owm|awk -F ":" '{print $1-273.15}'`
 clouds=`jq -r ".clouds.all" /run/shm/owm`
 
 echo "$sdate;$temp;$hum;$pressure;$clouds" >> /var/log/sensors/owm.log
+curl `echo "http://127.0.0.1/wega-api/wegabox.php?db=owm&auth=$wegaapikey&temp=$temp&hum=$hum&pressure=$pressure&clouds=$clouds" | sed -e s/,/./g`
+
 ```
 
 * Делаем скрипт исполняемым и добавляем папку для логов
